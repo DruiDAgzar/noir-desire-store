@@ -1,5 +1,7 @@
 # Brand
 
+## EN
+
 Name:
 Noir Desire
 
@@ -19,3 +21,28 @@ Audience:
 Women 18–35
 Couples
 Mid + Premium segment
+
+
+---
+
+## PL
+
+Nazwa:
+Noir Desire
+
+Pozycjonowanie:
+Marka luksusowej bielizny intymnej
+
+Główna idea:
+Zmysłowy i elegancki butik, w którym każdy produkt opowiada historię intymności, pewności siebie i nocnej atmosfery.
+
+Styl:
+- minimalistyczny
+- ciemny
+- elegancki
+- prowokujący
+
+Grupa docelowa:
+Kobiety 18–35
+Pary
+Segment średni i premium
