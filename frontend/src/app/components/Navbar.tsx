@@ -1,7 +1,8 @@
 import Link from "next/link";
+import type { Locale } from "../data/products";
 
 type NavbarProps = {
-  locale: "en" | "pl";
+  locale: Locale;
 };
 
 const navItems = {
@@ -19,18 +20,25 @@ const navItems = {
 
 export function Navbar({ locale }: NavbarProps) {
   return (
-    <header className="sticky top-0 z-50 border-b border-stone-800/90 bg-black/80 backdrop-blur">
-      <nav className="mx-auto flex h-16 w-full max-w-6xl items-center justify-between px-6 md:px-10">
-        <Link href="/" className="text-sm uppercase tracking-[0.4em] text-stone-100">
+    <header className="fixed inset-x-0 top-0 z-40 border-b border-white/10 bg-black/50 backdrop-blur">
+      <nav className="mx-auto flex h-20 w-full max-w-6xl items-center justify-between px-6 md:px-10">
+        {/* EN: Brand logo link. */}
+        {/* PL: Link z nazwą marki. */}
+        <Link
+          href={`/?lang=${locale}`}
+          className="text-xs uppercase tracking-[0.45em] text-stone-100 transition hover:text-white"
+        >
           Noir Desire
         </Link>
 
-        <ul className="flex items-center gap-6">
+        {/* EN: Main navigation links. */}
+        {/* PL: Główne linki nawigacyjne. */}
+        <ul className="hidden items-center gap-7 md:flex">
           {navItems[locale].map((item) => (
             <li key={item.href}>
               <Link
-                href={`/${item.href}`}
-                className="text-xs uppercase tracking-[0.2em] text-stone-400 transition hover:text-stone-100"
+                href={`/?lang=${locale}${item.href}`}
+                className="text-[11px] uppercase tracking-[0.25em] text-stone-400 transition hover:text-stone-100"
               >
                 {item.label}
               </Link>
