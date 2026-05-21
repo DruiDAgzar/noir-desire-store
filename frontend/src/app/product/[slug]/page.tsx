@@ -1,7 +1,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { getProductBySlug, products, type Locale } from "../../data/products";
+import { AddToCartButton } from "@/app/components/AddToCartButton";
+import { Navbar } from "@/app/components/Navbar";
+import { getProductBySlug, products, type Locale } from "@/app/data/products";
 
 type ProductPageProps = {
   params: Promise<{ slug: string }>;
@@ -36,10 +38,10 @@ export default async function ProductPage({
   const cartLabel = locale === "pl" ? "Dodaj do koszyka" : "Add to cart";
 
   return (
-    <main className="min-h-screen bg-black px-6 py-12 text-stone-100 md:px-10">
+    <main className="min-h-screen bg-black px-6 py-12 pt-32 text-stone-100 md:px-10">
+      <Navbar locale={locale} />
+
       <div className="mx-auto grid w-full max-w-6xl gap-12 md:grid-cols-2">
-        {/* EN: Product image. */}
-        {/* PL: Zdjęcie produktu. */}
         <div className="relative aspect-[4/5] overflow-hidden border border-stone-800 bg-stone-950">
           <Image
             src={product.image}
@@ -50,8 +52,6 @@ export default async function ProductPage({
           />
         </div>
 
-        {/* EN: Product details. */}
-        {/* PL: Szczegóły produktu. */}
         <div className="flex flex-col justify-center space-y-7">
           <p className="text-xs uppercase tracking-[0.25em] text-stone-500">
             {product.collection}
@@ -100,9 +100,7 @@ export default async function ProductPage({
             </div>
           </div>
 
-          <button className="w-full border border-stone-500 px-8 py-4 text-xs uppercase tracking-[0.28em] text-stone-100 transition hover:bg-stone-100 hover:text-black md:w-fit">
-            {cartLabel}
-          </button>
+          <AddToCartButton product={product} label={cartLabel} />
 
           <Link
             href={`/?lang=${locale}`}
